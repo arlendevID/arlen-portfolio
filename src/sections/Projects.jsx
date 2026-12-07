@@ -17,13 +17,9 @@ export default function Projects({ projects }) {
           theme="dark"
         />
 
-        <div className="mt-14 flex flex-col gap-8 lg:gap-10">
-          {projects.items.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              reversed={index % 2 === 1}
-            />
+        <div className="mt-14 flex flex-col gap-10 lg:gap-12">
+          {projects.items.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>

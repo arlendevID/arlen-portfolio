@@ -27,7 +27,7 @@ export default function Hero({ hero, contact }) {
     >
       <div className="mx-auto max-w-[1280px] px-6 py-12 sm:px-8 sm:py-16 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Text Column (~55% -> 7 of 12 cols on lg) */}
+          {/* Text Column (~58% -> 7 of 12 cols on lg) */}
           <motion.div
             initial={shouldReduceMotion ? false : 'hidden'}
             animate="visible"
@@ -144,23 +144,25 @@ export default function Hero({ hero, contact }) {
             </motion.div>
           </motion.div>
 
-          {/* Portrait Column (~45% -> 5 of 12 cols on lg, placed after CTA on mobile) */}
+          {/* Portrait Column (~42% -> 5 of 12 cols on lg, placed after CTA on mobile) */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.12, ease: MOTION_EASE }}
             className="lg:col-span-5"
           >
-            <div className="mx-auto max-w-[420px] lg:max-w-none">
+            <div className="mx-auto max-w-[400px] lg:max-w-[440px]">
               <div className="rounded-[16px] border border-[#303844] bg-[#171C23] p-3 shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-[#303844]/80 bg-[#1D242E]">
                   {!imageError ? (
                     <img
                       src={hero.profileImage}
                       alt={hero.profileAlt}
+                      width="576"
+                      height="1024"
                       fetchPriority="high"
                       onError={() => setImageError(true)}
-                      className="h-full w-full object-cover object-[58%_38%]"
+                      className="h-full w-full scale-[1.12] object-cover object-[64%_68%] origin-[64%_50%]"
                     />
                   ) : (
                     <div

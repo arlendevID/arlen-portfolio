@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MOTION_EASE } from '../utils/motion';
 
-export default function Navbar({ brand, navigation, activeId, activeTheme }) {
+export default function Navbar({ navigation, activeId, activeTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
+  const toggleButtonRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const isLight = activeTheme === 'light';
 
@@ -18,12 +20,38 @@ export default function Navbar({ brand, navigation, activeId, activeTheme }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        toggleButtonRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [mobileOpen]);
+
   const handleNavClick = () => {
     setMobileOpen(false);
   };
 
   return (
     <header
+      ref={headerRef}
       data-theme={isLight ? 'light' : 'dark'}
       className={`sticky top-0 z-50 border-b transition-colors duration-150 ${
         isLight
@@ -50,7 +78,7 @@ export default function Navbar({ brand, navigation, activeId, activeTheme }) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? 'location' : undefined}
                 className={`relative flex h-9 items-center rounded-[8px] px-3 text-[14px] transition-colors duration-150 ${
                   isActive
                     ? isLight
@@ -82,6 +110,7 @@ export default function Navbar({ brand, navigation, activeId, activeTheme }) {
         </div>
 
         <button
+          ref={toggleButtonRef}
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
@@ -126,7 +155,7 @@ export default function Navbar({ brand, navigation, activeId, activeTheme }) {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={handleNavClick}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
                     className={`flex h-10 items-center justify-between rounded-[8px] px-3 text-[14px] transition-colors duration-150 ${
                       isActive
                         ? isLight

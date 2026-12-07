@@ -29,6 +29,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 64px;
     background-color: #101318;
     color: #F3F5F7;
   }

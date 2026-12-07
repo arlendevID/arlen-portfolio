@@ -6,7 +6,7 @@ export const fadeRiseVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.34,
+      duration: 0.3,
       ease: MOTION_EASE,
     },
   },
@@ -25,5 +25,5 @@ export const staggerContainerVariants = {
 
 export const viewportOnce = {
   once: true,
-  amount: 0.08,
+  amount: 'some',
 };

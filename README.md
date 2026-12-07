@@ -2,6 +2,9 @@
 
 Website portfolio profesional **Arlen Prima Dinova** (Fullstack Developer), dibangun menggunakan React.js, Vite, Tailwind CSS, Motion, dan Lucide React dengan pendekatan desain editorial dark-hybrid.
 
+- **Live Website:** [https://arlen-portfolio.vercel.app/](https://arlen-portfolio.vercel.app/)
+- **Repository:** [https://github.com/arlendevID/arlen-portfolio](https://github.com/arlendevID/arlen-portfolio)
+
 ## Menjalankan Proyek
 
 1. Pasang dependensi:
@@ -21,14 +24,12 @@ Website portfolio profesional **Arlen Prima Dinova** (Fullstack Developer), diba
    npm run preview
    ```
 
-## Penempatan Aset Lokal
+## Struktur Aset Lokal
 
-- **Foto Profil:** `public/images/profile.jpg` (telah ditempatkan dari foto profil asli; dapat diganti kapan saja tanpa mengubah kode)
-- **Dokumen CV:** `public/files/CV_Arlen_Prima_Dinova.pdf` (telah ditempatkan dari berkas CV asli)
-- **Screenshot Proyek (Opsional):**
-  - `public/images/quizify-preview.png`
-  - `public/images/tragatrans-preview.png`
-  *(Apabila screenshot belum dimasukkan, komponen proyek secara otomatis menampilkan ilustrasi antarmuka berbasis kode React & CSS tanpa klaim screenshot palsu).*
+- **Foto Profil:** `public/images/profile.jpg`
+- **Dokumen CV:** `public/files/CV_Arlen_Prima_Dinova.pdf`
+- **Screenshot Proyek QUIZIFY:** `public/images/projects/quizify/` (`user-dashboard.png`, `quiz-list.png`, `quiz-session.png`, `quiz-result.png`, `leaderboard.png`, `admin-dashboard.png`)
+- **Screenshot Proyek TRAGAtrans:** `public/images/projects/tragatrans/` (`desktop-hero.png`, `mobile-hero.png`)
 
 ## Lisensi Pihak Ketiga
 
