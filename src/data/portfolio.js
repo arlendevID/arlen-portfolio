@@ -23,8 +23,28 @@ export const portfolioData = {
     availability:
       'Terbuka untuk kesempatan magang Fullstack Developer on-site di Yogyakarta selama 6 bulan mulai Februari 2027.',
     location: 'Cilegon, Banten, Indonesia',
-    profileImage: '/images/profile.jpg',
-    profileAlt: 'Foto profil Arlen Prima Dinova, mahasiswa S1 Informatika dan Fullstack Developer',
+    profileGallery: [
+      {
+        src: '/images/profile/arlen-01.jpg',
+        alt: 'Arlen Prima Dinova - Formal Portrait',
+        objectPosition: '64% 68%',
+      },
+      {
+        src: '/images/profile/arlen-02.jpg',
+        alt: 'Arlen Prima Dinova - Personal Portrait',
+        objectPosition: '50% 60%',
+      },
+      {
+        src: '/images/profile/arlen-03.jpg',
+        alt: 'Arlen Prima Dinova - Outdoor Mountain Portrait',
+        objectPosition: '50% 52%',
+      },
+      {
+        src: '/images/profile/arlen-04.jpg',
+        alt: 'Arlen Prima Dinova - Photography Activity',
+        objectPosition: '51% 52%',
+      },
+    ],
     cvPath: '/files/CV_Arlen_Prima_Dinova.pdf',
     cvAvailable: true,
     ctaPrimary: {

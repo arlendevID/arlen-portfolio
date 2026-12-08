@@ -26,7 +26,9 @@ Website portfolio profesional **Arlen Prima Dinova** (Fullstack Developer), diba
 
 ## Struktur Aset Lokal
 
-- **Foto Profil:** `public/images/profile.jpg`
+- **Social Sharing Cover (Open Graph & Twitter):** `public/images/og-cover.png` (`1200 x 630`, berbasis logo `public/favicon.svg`)
+- **Favicon & App Icons:** `public/favicon.svg`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`
+- **Galeri Foto Profil (Hero Carousel):** `public/images/profile/` (`arlen-01.jpg` hingga `arlen-04.jpg`, dikonfigurasi di `src/data/portfolio.js` → `hero.profileGallery`)
 - **Dokumen CV:** `public/files/CV_Arlen_Prima_Dinova.pdf`
 - **Screenshot Proyek QUIZIFY:** `public/images/projects/quizify/` (`user-dashboard.png`, `quiz-list.png`, `quiz-session.png`, `quiz-result.png`, `leaderboard.png`, `admin-dashboard.png`)
 - **Screenshot Proyek TRAGAtrans:** `public/images/projects/tragatrans/` (`desktop-hero.png`, `mobile-hero.png`)

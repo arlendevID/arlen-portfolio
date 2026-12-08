@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   Download,
@@ -9,6 +8,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import ProfileGallery from '../components/ProfileGallery';
 import {
   fadeRiseVariants,
   staggerContainerVariants,
@@ -16,8 +16,20 @@ import {
 } from '../utils/motion';
 
 export default function Hero({ hero, contact }) {
-  const [imageError, setImageError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const galleryItems =
+    hero.profileGallery && hero.profileGallery.length > 0
+      ? hero.profileGallery
+      : hero.profileImage
+        ? [
+            {
+              src: hero.profileImage,
+              alt: hero.profileAlt || `Foto profil ${hero.name}`,
+              objectPosition: 'center center',
+            },
+          ]
+        : [];
 
   return (
     <section
@@ -144,7 +156,7 @@ export default function Hero({ hero, contact }) {
             </motion.div>
           </motion.div>
 
-          {/* Portrait Column (~42% -> 5 of 12 cols on lg, placed after CTA on mobile) */}
+          {/* Portrait Gallery Column (~42% -> 5 of 12 cols on lg, placed after CTA on mobile) */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -152,39 +164,12 @@ export default function Hero({ hero, contact }) {
             className="lg:col-span-5"
           >
             <div className="mx-auto max-w-[400px] lg:max-w-[440px]">
-              <div className="rounded-[16px] border border-[#303844] bg-[#171C23] p-3 shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-[#303844]/80 bg-[#1D242E]">
-                  {!imageError ? (
-                    <img
-                      src={hero.profileImage}
-                      alt={hero.profileAlt}
-                      width="576"
-                      height="1024"
-                      fetchPriority="high"
-                      onError={() => setImageError(true)}
-                      className="h-full w-full scale-[1.12] object-cover object-[64%_68%] origin-[64%_50%]"
-                    />
-                  ) : (
-                    <div
-                      role="img"
-                      aria-label={hero.profileAlt}
-                      className="flex h-full w-full flex-col items-center justify-center bg-[#1D242E] p-8 text-center"
-                    >
-                      <span className="font-mono text-[40px] font-medium tracking-[-0.02em] text-[#F3F5F7]">
-                        APD
-                      </span>
-                      <span className="mt-2 font-mono text-[12px] text-[#788392]">
-                        {hero.name}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-3 flex items-center justify-between px-1 font-mono text-[12px] text-[#788392]">
-                  <span className="text-[#A9B2BE]">{hero.name}</span>
-                  <span>Fullstack Developer</span>
-                </div>
-              </div>
+              <ProfileGallery
+                images={galleryItems}
+                ownerName={hero.name}
+                fallbackRole="Fullstack Developer"
+                intervalMs={5000}
+              />
             </div>
           </motion.div>
         </div>
